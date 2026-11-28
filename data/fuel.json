@@ -1,16 +1,8 @@
 {
- "coffee": 1,
+ "coffee": 0,
  "tea": 0,
- "energy": 25.0,
- "updated": "2026-11-28T19:18:12.533654+00:00",
- "recent": [
-  {
-   "login": "miracckms",
-   "kind": "coffee",
-   "at": "2026-11-28T19:18:12.533654+00:00"
-  }
- ],
- "top": {
-  "miracckms": 1
- }
+ "energy": 0,
+ "updated": "2026-11-28T19:18:37.147539+00:00",
+ "recent": [],
+ "top": {}
 }
