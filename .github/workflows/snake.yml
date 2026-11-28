@@ -17,12 +17,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # Energy on the fuel card drains over time; redraw it and commit only when it looks different.
+      - name: Let the fuel drain
+        run: |
+          python3 scripts/fuel.py render
+          if ! git diff --quiet -- assets/fuel.svg assets/fuel-mobile.svg; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -q -m "Fuel: energy update" -- assets/fuel.svg assets/fuel-mobile.svg
+            git push || echo "main moved on, the next run will catch up"
+          fi
+
       - uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg?color_snake=#7c3aed&color_dots=#ebedf0,#d9ccff,#b39cf5,#8a6be8,#5b3fc4
-            dist/github-snake-dark.svg?color_snake=#f472b6&color_dots=#161b22,#4a3a8c,#7059d1,#9d84f5,#d4c2ff
+            dist/github-snake.svg?color_snake=#ef7d57&color_dots=#ebedf0,#b5e3fb,#41a6f6,#3b5dc9,#29366f
+            dist/github-snake-dark.svg?color_snake=#ffcd75&color_dots=#1a1c2c,#29366f,#3b5dc9,#41a6f6,#73eff7
 
       - name: Build activity card
         run: |

@@ -1,0 +1,47 @@
+name: Fuel
+
+# A visitor presses the coffee or çay button on the profile, which opens a pre-filled issue.
+# This job counts the cup, redraws the card, thanks the visitor and closes the issue.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  pour:
+    if: startsWith(github.event.issue.title, 'fuel:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      # The title and login only ever reach the script as arguments, never as shell text.
+      # If another cup lands at the same moment the push is rejected, so start again from the new main.
+      - name: Pour
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          LOGIN: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/fuel.py pour "$TITLE" "$LOGIN" "$RUNNER_TEMP/fuel"
+            if git diff --quiet; then break; fi
+            git commit -q -a -F "$RUNNER_TEMP/fuel/commit.txt"
+            if git push -q; then break; fi
+            if [ "$attempt" = 5 ]; then echo "could not push"; exit 1; fi
+            sleep $((attempt * 2))
+          done
+
+      - name: Reply and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/fuel/reply.md"
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY"

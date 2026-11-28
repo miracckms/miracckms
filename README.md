@@ -1,28 +1,33 @@
 <p align="center">
-  <picture><img src="assets/hero.svg" alt="Miraç Çekmiş, Software Team Lead and Full Stack Developer" width="100%" /></picture>
+  <picture>
+    <source media="(max-width: 640px)" srcset="assets/hero-mobile.svg" />
+    <img src="assets/hero.svg" alt="Miraç Çekmiş, Software Team Lead and Full Stack Developer, Istanbul, Türkiye" width="100%" />
+  </picture>
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/mirac-cekmis/"><img src="https://img.shields.io/badge/LinkedIn-Let's%20connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <picture><img src="https://img.shields.io/badge/Open%20to-collaborations-BB9AF7?style=for-the-badge" alt="Open to collaborations" /></picture>
+  <a href="https://www.linkedin.com/in/mirac-cekmis/"><img src="assets/btn-linkedin.svg" height="48" alt="LinkedIn: let's connect" /></a>
+  &nbsp;
+  <picture><img src="assets/btn-open.svg" height="48" alt="Open to collaborations" /></picture>
 </p>
 
 <p align="center">
-  <picture><img src="assets/stats.svg" alt="5+ years of experience, 6+ engineers led, 29+ technologies, 11 industries" width="100%" /></picture>
+  <picture>
+    <source media="(max-width: 640px)" srcset="assets/stats-mobile.svg" />
+    <img src="assets/stats.svg" alt="Player card: 5+ years of experience, 6+ engineers led, 29+ technologies, 11 industries" width="100%" />
+  </picture>
 </p>
 
 ### 👋 About me
 
 I'm a Software Development Team Lead with **5+ years of experience** building scalable, production-grade systems. I lead a team of **6+ engineers at Teamso**, an HR platform, where I own sprint planning and delivery and architect microservices on Spring Boot, AWS and Kubernetes. Outside of work I build products end to end across web, mobile and desktop, and lately a lot of AI agents.
 
-<p align="center">
-  <picture><img src="assets/terminal.svg" alt="Terminal: whoami, experience, stack and current focus" width="100%" /></picture>
-</p>
+### 🎮 Career quest
 
-### 💼 Experience
+A level that plays itself: four stages, a few bugs to jump over, and a team waiting at the end.
 
 <p align="center">
-  <picture><img src="assets/timeline.svg" alt="Career timeline: Piri Medya, BCM Makina & Kimya, Teamso Software Developer, Teamso Software Team Lead" width="100%" /></picture>
+  <picture><img src="assets/quest.svg" alt="Career quest: Developer at Piri Medya, Full-Stack Developer at BCM Makina & Kimya, Software Developer at Teamso, Software Team Lead at Teamso" width="100%" /></picture>
 </p>
 
 <details>
@@ -47,11 +52,30 @@ I'm a Software Development Team Lead with **5+ years of experience** building sc
 
 </details>
 
-### 🛠️ Tech stack
+### 🎒 Inventory
 
 <p align="center">
-  <picture><img src="assets/stack.svg" alt="Java, Spring, TypeScript, JavaScript, Vue, Nuxt, React, Next.js, Angular, Tailwind, Vite, HTML, CSS, C#, .NET, Node.js, Dart, Flutter, PostgreSQL, MySQL, Redis, SQLite, AWS, Kubernetes, Docker, GitHub Actions, Git, Jest, Vitest" width="100%" /></picture>
+  <picture><img src="assets/inventory.svg" alt="Java, Spring Boot, TypeScript, JavaScript, Vue.js, Nuxt, React, Next.js, Angular, Tailwind CSS, Vite, HTML, CSS, C#, .NET, Node.js, Dart, Flutter, PostgreSQL, MySQL, Redis, SQLite, AWS, Kubernetes, Docker, GitHub Actions, Git, Jest, Vitest" width="100%" /></picture>
 </p>
+
+### ☕ Fuel the next commit
+
+Coffee or çay? Pick a side. Every cup adds 25% energy, wakes me up at the desk and puts your name on the card. The energy drains in about a day and a half, so come back and check on me.
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 640px)" srcset="assets/fuel-mobile.svg" />
+    <img src="assets/fuel.svg" alt="Fuel card: energy level, coffee against çay score and the latest visitors" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/miracckms/miracckms/issues/new?title=fuel%3A+coffee&body=Just+press+Create+below.+Your+coffee+lands+on+my+desk+in+about+a+minute."><img src="assets/btn-coffee.svg" height="48" alt="Send a coffee" /></a>
+  &nbsp;
+  <a href="https://github.com/miracckms/miracckms/issues/new?title=fuel%3A+cay&body=Just+press+Create+below.+Your+%C3%A7ay+lands+on+my+desk+in+about+a+minute."><img src="assets/btn-tea.svg" height="48" alt="Send a çay" /></a>
+</p>
+
+### 🗺️ Side quests
 
 <details>
 <summary><b>🧠 Core competencies</b></summary>
@@ -117,10 +141,37 @@ I'm a Software Development Team Lead with **5+ years of experience** building sc
 
 </details>
 
+<details>
+<summary><b>🧩 Bonus stage: a Java puzzler</b></summary>
+<br />
+
+What does this print?
+
+```java
+Integer a = 127, b = 127;
+Integer c = 128, d = 128;
+
+System.out.println(a == b);
+System.out.println(c == d);
+```
+
+<details>
+<summary>Show the answer</summary>
+<br />
+
+`true`, then `false`. Autoboxing reuses cached `Integer` objects for values from -128 to 127, so `a` and `b` are the same object while `c` and `d` are two different ones, and `==` compares references. Use `equals` and the bug never spawns.
+
+</details>
+
+</details>
+
 ### 📈 GitHub activity
 
 <p align="center">
-  <picture><img src="https://raw.githubusercontent.com/miracckms/miracckms/output/activity.svg" alt="Contribution activity: totals, streaks and weekly chart" width="100%" /></picture>
+  <picture>
+    <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/miracckms/miracckms/output/activity-mobile.svg" />
+    <img src="https://raw.githubusercontent.com/miracckms/miracckms/output/activity.svg" alt="Contribution activity: totals, streaks and weekly chart" width="100%" />
+  </picture>
 </p>
 
 <p align="center">
@@ -132,5 +183,9 @@ I'm a Software Development Team Lead with **5+ years of experience** building sc
 </p>
 
 <p align="center">
-  <picture><img src="https://capsule-render.vercel.app/api?type=waving&color=0:bb9af7,50:7aa2f7,100:f472b6&height=120&section=footer&animation=twinkling" alt="" width="100%" /></picture>
+  <picture><img src="assets/footer.svg" alt="Thanks for playing. Continue? Say hi on LinkedIn." width="100%" /></picture>
+</p>
+
+<p align="center">
+  <sub>Hand-drawn pixel art in plain SVG and CSS, no JavaScript. Generated by the scripts in <a href="scripts">scripts/</a>.</sub>
 </p>
